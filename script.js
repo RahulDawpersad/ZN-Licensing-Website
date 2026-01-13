@@ -16,6 +16,19 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
             navMenu.classList.remove('active');
+            menu.classList.remove('is-active');  // Add this line to sync the icon back to hamburger
         });
     });
+
+    // Add this after the existing event listeners
+    document.addEventListener('click', (event) => {
+        const isClickInsideMenu = navMenu.contains(event.target);
+        const isClickOnToggle = menu.contains(event.target);
+        if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            menu.classList.remove('is-active');
+        }
+    });
 });
+
+
